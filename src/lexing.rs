@@ -6,8 +6,8 @@
 //! itself, for syntax highlighting or error recovery.
 use super::BlankIdBuf;
 use decoded_char::DecodedChar;
+use endonym::tag::LanguageTag;
 use iri_rs::IriBuf;
-use langtag::LangTagBuf;
 use locspan::{Span, Spanned};
 use std::{fmt, iter::Peekable};
 
@@ -58,7 +58,7 @@ impl<E: 'static + std::error::Error> std::error::Error for LexingError<E> {
 #[derive(Debug)]
 pub enum Token {
 	/// Language tag, `@en`.
-	LangTag(LangTagBuf, Span),
+	LangTag(LanguageTag, Span),
 
 	/// IRI, `<http://example.com/>`.
 	Iri(IriBuf, Span),
@@ -240,7 +240,7 @@ impl<E, C: Iterator<Item = Result<DecodedChar, E>>> Lexer<C, E> {
 	}
 
 	/// Parses the rest of a lang tag, after the first `@` character.
-	fn next_langtag(&mut self) -> Result<(LangTagBuf, Span), LexingError<E>> {
+	fn next_langtag(&mut self) -> Result<(LanguageTag, Span), LexingError<E>> {
 		let mut tag = String::new();
 
 		loop {
@@ -302,7 +302,7 @@ impl<E, C: Iterator<Item = Result<DecodedChar, E>>> Lexer<C, E> {
 			}
 		}
 
-		match LangTagBuf::new(tag) {
+		match LanguageTag::try_from(tag) {
 			Ok(tag) => Ok((tag, self.pos.current())),
 			Err(_) => Err(LexingError::InvalidLangTag(self.pos.current())),
 		}

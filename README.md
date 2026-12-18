@@ -27,7 +27,7 @@ assert_eq!(&source[components.2.range()], r#""value"@en"#);
 Fork of [`nquads-syntax`](https://crates.io/crates/nquads-syntax) by [Timothée Haudebourg](https://github.com/timothee-haudebourg/nquads-syntax). Grammar and semantics are unchanged; this fork swaps the stack underneath:
 
 - Terms come from [`rdfx`](https://crates.io/crates/rdfx) (fork of `rdf-types`) and IRIs from [`iri-rs`](https://crates.io/crates/iri-rs) (fork of `iref`), which is the point of the fork.
-- `langtag` 0.4 → 1.1.
+- Language tags from [`endonym`](https://crates.io/crates/endonym) instead of `langtag`.
 - Rust 2024 edition, MSRV 1.96.
 - Renamed crate: `nquads-syntax` → `n-quads`.
 
