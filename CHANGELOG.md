@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.24.0] - 2026-12-24
+
+### 🚀 Features
+- move to rdfx 0.27 and endonym 0.2 ⚠️ **BREAKING**
+
+### 🧹 Chores
+- bump version
+
 ## [v0.23.0] - 2026-12-18
 
 ### 🧹 Chores
